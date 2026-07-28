@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hash Ring Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Hash Ring Dashboard</h1>
+    <span id="conn-status" class="status">connecting…</span>
+  </header>
+
+  <main>
+    <section class="ring-panel">
+      <svg id="ring" viewBox="0 0 600 600"></svg>
+    </section>
+
+    <aside class="side-panel">
+      <section>
+        <h2>Simulation</h2>
+        <div class="sim-grid">
+          <label>Starting nodes <input id="sim-start-nodes" type="number" min="1" value="1" /></label>
+          <label>Max nodes <input id="sim-max-nodes" type="number" min="1" value="8" /></label>
+          <label>Key range <input id="sim-key-range" type="number" min="1" value="2000" /></label>
+          <label>Lookups per node add <input id="sim-lookups-per-add" type="number" min="1" value="40" /></label>
+          <label>Speed (ms/lookup) <input id="sim-tick-ms" type="number" min="20" max="5000" value="150" /></label>
+        </div>
+        <div class="add-row">
+          <button id="sim-start-btn">Start</button>
+          <button id="sim-stop-btn" class="secondary" disabled>Stop</button>
+        </div>
+        <div id="sim-status" class="result">Not running.</div>
+      </section>
+
+      <section>
+        <h2>Nodes</h2>
+        <div id="nodes-disabled-note" class="note" hidden>Simulation running — stop it to modify nodes manually.</div>
+        <div class="add-row">
+          <input id="node-input" type="text" placeholder="node id (e.g. node-a)" />
+          <button id="add-node-btn">Add</button>
+        </div>
+        <ul id="node-list"></ul>
+      </section>
+
+      <section>
+        <h2>Key Lookup</h2>
+        <div class="add-row">
+          <input id="key-input" type="text" placeholder="key (e.g. user:1234)" />
+          <button id="lookup-btn">Lookup</button>
+        </div>
+        <div id="lookup-result" class="result"></div>
+      </section>
+
+      <section>
+        <h2>Ownership Share</h2>
+        <div id="ownership-bar" class="ownership-bar"></div>
+      </section>
+
+      <section>
+        <h2>Impact of Last Change</h2>
+        <div id="impact" class="result">Add or remove a node to see how many sampled keys move.</div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/vendor/d3.min.js"></script>
+  <script src="/ring.js"></script>
+</body>
+</html>
